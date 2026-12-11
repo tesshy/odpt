@@ -2,7 +2,7 @@
 
 2026年12月11日 15:45〜16:15 の講演資料とデモです。
 
-- [TRONSHOW2026.pdf](TRONSHOW2026.pdf)：スライド（28枚）
+- [TRONSHOW2026.pdf](TRONSHOW2026.pdf)：スライド（29枚）
 - [demo/](demo/)：講演で動かすJupyter Notebook一式（DuckDB＋uv）。使い方は [demo/README.md](demo/README.md)
 
 ```
