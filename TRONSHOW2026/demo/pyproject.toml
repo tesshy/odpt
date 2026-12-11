@@ -1,0 +1,20 @@
+[project]
+name = "tronshow-demo"
+version = "0.1.0"
+description = "TRONSHOW 2026「公共交通オープンデータコンテストデータの使い方」のデモ用ノートブック"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "jupyterlab",
+    "ipykernel",
+    "duckdb>=2.0",              # データ処理はすべてDuckDB（spatial拡張は初回実行時に自動で入る）
+    "pandas>=2.2",              # SQLの結果の受け取りと表示
+    "networkx>=3.0",            # 最短経路の探索だけ（04・05）
+    "geopandas>=1.0",           # 地図の描画だけ（03・05）
+    "matplotlib>=3.8",
+    "requests",
+    "gtfs-realtime-bindings",   # GTFS-RT（Protocol Buffers）の読み込み（07）
+]
+
+[tool.uv]
+package = false
