@@ -10,10 +10,11 @@ dependencies = [
     "duckdb>=2.0",              # データ処理はすべてDuckDB（spatial拡張は初回実行時に自動で入る）
     "pandas>=2.2",              # SQLの結果の受け取りと表示
     "networkx>=3.0",            # 最短経路の探索だけ（04・05）
-    "geopandas>=1.0",           # 地図の描画だけ（03・05）
+    "geopandas>=1.0",           # ポリゴン・線をKepler.glに渡す入れ物（03・05）
     "matplotlib>=3.8",
     "requests",
     "gtfs-realtime-bindings",   # GTFS-RT（Protocol Buffers）の読み込み（07）
+    "keplergl>=0.4",            # 地図の表示（Kepler.gl Widget、01・03・05・07）
 ]
 
 [tool.uv]

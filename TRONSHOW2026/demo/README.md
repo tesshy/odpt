@@ -15,10 +15,10 @@
 
 ## 道具の分担
 
-データの読み込み、結合、集計、空間結合（300m以内か、メッシュに入るか）、座標変換、ファイルの書き出しは、すべてDuckDBのSQLで行います。GTFSの各ファイルは `read_csv(..., all_varchar=true)` で、GeoJSONは `ST_Read` で直接読みます。SQL以外を使うのは次の3か所だけです。
+データの読み込み、結合、集計、空間結合（300m以内か、メッシュに入るか）、座標変換、ファイルの書き出しは、すべてDuckDBのSQLで行います。GTFSの各ファイルは `read_csv(..., all_varchar=true)` で、GeoJSONは `ST_Read` で直接読みます。SQL以外を使うのは次の3つだけです。
 
 - **networkx**：最短経路の探索（04・05）。辺の一覧はSQLで作り、グラフに渡します。
-- **geopandas**：地図の描画（03・05）。
+- **Kepler.gl Widget**（keplergl）：地図の表示（01・03・05・07）。SQLの結果をそのまま渡し、レイヤーの色分けは `mapconf.py` の小さなヘルパーで指定します。表示後も、地図左のパネルで色や絞り込みを変えられます。geopandasは、ポリゴンや線をKepler.glに渡す入れ物としてだけ使います。
 - **gtfs-realtime-bindings**：GTFS-RTのProtocol Buffersの読み込み（07）。読んだ後の重複除去と時刻表との結合はSQLです。
 
 各ノートブックの最初のセルでDuckDBに接続し、spatial拡張を読み込みます（初回だけネットに接続して自動で入ります。2.0.1で動作確認）。結果は `q("SELECT ...")` でDataFrameとして表示されます。
